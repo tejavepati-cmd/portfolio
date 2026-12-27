@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 84" width="1100" height="84"><style>text{font-family:Arial,sans-serif;fill:#f6f3ec}
+text{font-size:21px;font-weight:600}
+path{fill:none;stroke:#ff541d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pulse{stroke-dasharray:22 310;animation:flow 2.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-332}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect width="1100" height="84" rx="14" fill="#191917"/>
+<text x="30" y="50" style="fill:#ff8156">DRaX</text>
+<text x="162" y="50">Voice input</text><text x="510" y="50">Local AI</text><text x="890" y="50">Desktop action</text>
+<path opacity=".4" d="M302 42H481m-9 -8 9 8-9 8 M618 42H860m-9 -8 9 8-9 8"/>
+<path class="pulse" d="M302 42H481 M618 42H860"/></svg>

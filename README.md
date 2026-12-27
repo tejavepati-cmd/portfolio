@@ -1,3 +1,5 @@
+![Vepati Teja · DRaX — Aspiring AI Engineer and Full-Stack Developer](readme-assets/intro.svg)
+
 # Vepati Teja · DRaX
 
 **Aspiring AI Engineer & Full-Stack Developer** · Vijayawada, India
@@ -9,6 +11,8 @@ I’m a computer science student interested in what a personal computer can do o
 I’m open to internships, open-source contributions, and collaborations in AI, automation, and full-stack development.
 
 ## Selected work
+
+![DRaX workflow from voice input through local AI to desktop action](readme-assets/voice.svg)
 
 | Project | What I’m working on | Status |
 | --- | --- | --- |
