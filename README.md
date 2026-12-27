@@ -4,7 +4,7 @@
 
 **Aspiring AI Engineer & Full-Stack Developer** · Vijayawada, India
 
-[Résumé (PDF)](drax/public/Vepati-Teja.pdf) · [GitHub](https://github.com/tejavepati-cmd) · [LinkedIn](https://www.linkedin.com/in/teja-vepati-429366411/) · [Email](mailto:tejavepati@gmail.com)
+**[Live Portfolio](https://tejavepati-cmd.github.io/portfolio/)** · [Résumé (PDF)](drax/public/Vepati-Teja.pdf) · [GitHub](https://github.com/tejavepati-cmd) · [LinkedIn](https://www.linkedin.com/in/teja-vepati-429366411/) · [Email](mailto:tejavepati@gmail.com)
 
 I’m a computer science student interested in what a personal computer can do offline. My main project, **DRaX**, explores how to turn a spoken request into a desktop action while keeping voice processing on the user’s machine.
 
