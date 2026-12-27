@@ -1,30 +1,16 @@
-# Creative Developer Portfolio — Teja Vepati
+# DRaX • Vepati Teja
 
-A high-performance, editorial creative developer portfolio featuring modern typography, GSAP animations, Lenis smooth scrolling, and custom SVG shader distortion effects.
+The root `index.html` is a self-contained version of my portfolio. Open it in a browser or serve the repository root as a static site.
 
-![Preview](https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80)
+## Updating the portfolio
 
-## ⚡ Tech Stack & Features
-- **Core**: HTML5, Modern CSS, JavaScript (ES6+)
-- **Styling**: Tailwind CSS
-- **Motion & Interactions**: GSAP 3 (GreenSock Animation Platform) & ScrollTrigger
-- **Smooth Scrolling**: Lenis (Studio Freight)
-- **Shaders & Effects**: SVG `<feDisplacementMap>` + `<feTurbulence>` dynamic liquid wave text distortion
-- **Custom Cursor**: Magnetic physics-based tracking cursor with adaptive color shifting
-- **Preloader**: Dynamic percentage count-up counter + SVG cursive stroke path animation
-- **Icons**: Lucide Icons
+The current Next.js source lives in [drax](drax/README.md). Edit `drax/app/content.ts` to update projects, skills and contact details.
 
-## 🚀 Getting Started
+From the repository root, run the following commands with Node.js 24 and npm to regenerate `index.html`.
 
-Simply open `index.html` in any modern web browser or run a local server:
+    cd drax
+    npm ci
+    npm run build
+    node bundle.cjs
 
-```bash
-# Using VS Code Live Server or Python
-python -m http.server 3000
-```
-
-## 📬 Contact
-- **Developer**: Teja Vepati
-- **Email**: tejavepati@gmail.com
-- **GitHub**: [tejavepati-cmd](https://github.com/tejavepati-cmd)
-- **Location**: India
+Commit the source changes and the rebuilt root page together. The earlier Vite project is preserved in `teja-portfolio/`.
