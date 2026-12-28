@@ -15,11 +15,26 @@ export function useSectionMotion(id: Section, view?: boolean | number) {
     }, context => {
       if (!context.conditions?.motion) return;
       const compact = context.conditions.compact;
+      // On phones reveal content once without running per-row scroll timelines.
+      if (compact && !root.querySelector(".reel")) {
+        const cards = root.querySelectorAll<HTMLElement>(".workEntry,.discipline,.technologies,.entryCopy,.lineMask span,.beliefs li,.topics,.wordMask span,.availability,.mail");
+        const io=new IntersectionObserver(entries=>{
+          for(const entry of entries){
+            if(!entry.isIntersecting)continue;
+            io.unobserve(entry.target);
+            const node=entry.target as HTMLElement;
+            if(entry.boundingClientRect.top < innerHeight*.6)continue;
+            node.classList.add("phoneEnter");
+          }
+        },{threshold:0});
+        cards.forEach(node=>io.observe(node));
+        return ()=>{io.disconnect();cards.forEach(node=>node.classList.remove("phoneEnter"))};
+      }
       const enter = (trigger: Element, end: number) => gsap.timeline({
         defaults: { ease: "power2.out", duration: 1 },
         scrollTrigger: {
           trigger, start: "clamp(top 98%)", end: "clamp(top " + end + "%)",
-          scrub: .32, invalidateOnRefresh: true
+          scrub: .14, invalidateOnRefresh: true
         }
       });
 
@@ -99,9 +114,10 @@ export function useSectionMotion(id: Section, view?: boolean | number) {
     }, root);
     const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
     // Accordion height changes move the contact section.
-    const observer = new ResizeObserver(() => ScrollTrigger.refresh());
+    let timer=0;
+    const observer = new ResizeObserver(() => {clearTimeout(timer);timer=window.setTimeout(()=>ScrollTrigger.refresh(),160)});
     if (id === "journey") observer.observe(root);
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); media.revert(); };
+    return () => { clearTimeout(timer);observer.disconnect(); cancelAnimationFrame(frame); media.revert(); };
   }, [id, view]);
 }
 

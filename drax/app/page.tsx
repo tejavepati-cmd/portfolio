@@ -5,6 +5,7 @@ import {
   useRef,
 
 } from "react";
+import ResumeSheet from "./ResumeSheet";
 import { useGlass } from "./useGlass";
 import CursorAccent from "./CursorAccent"; import { useSectionMotion } from "./useSectionMotion";
 import { gsap } from "gsap";
@@ -104,13 +105,19 @@ function Header() {
     const sections = nav.map((n) =>
       document.getElementById(n.toLowerCase())!,
     );
+    let offsets:number[]=[], end=0;
+    function measure(){
+      offsets=sections.map(el=>el.getBoundingClientRect().top+scrollY);
+      end=document.documentElement.scrollHeight;
+      watch();
+    }
     function watch() {
       let id = "home";
-      sections.forEach((el) => {
-        if (el.getBoundingClientRect().top < innerHeight * 0.36) id = el.id;
+      sections.forEach((el,i) => {
+        if (offsets[i] < scrollY + innerHeight * 0.36) id = el.id;
       });
       set(
-        scrollY + innerHeight >= document.documentElement.scrollHeight - 5
+        scrollY + innerHeight >= end - 5
           ? "contact"
           : id,
       );
@@ -121,10 +128,13 @@ function Header() {
         menu.current?.focus();
       }
     };
-    watch();
+    const observer=new ResizeObserver(measure);
+    observer.observe(document.body);measure();
+    addEventListener("resize",measure);
     addEventListener("scroll", watch, { passive: true });
     addEventListener("keydown", esc);
     return () => {
+      observer.disconnect();removeEventListener("resize",measure);
       removeEventListener("scroll", watch);
       removeEventListener("keydown", esc);
     };
@@ -166,7 +176,7 @@ function Header() {
             </a>
           ))}
         </nav>
-        <a href={p.resume} className="resume magnet" download="Vepati-Teja.pdf">Résumé <Download size={16}/></a>
+        <ResumeSheet />
       </div>
     </header>
   );
@@ -461,46 +471,19 @@ export default function Page() {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion:no-preference) and (min-height:541px)",()=>{   const intro=gsap.timeline({defaults:{ease:'power3.out'}})
    intro.from('.name text',{y:58,duration:.88,opacity:0}).from('.portraitIn',{yPercent:24,opacity:0,duration:1},.08).from('.ink path',{strokeDashoffset:1,duration:.94},.54)
-   const story=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'.prologue',start:'top top',end:'bottom bottom',scrub:.38,invalidateOnRefresh:true}})
+   const story=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'.prologue',start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}})
    story.to('.name',{yPercent:-104,opacity:0,duration:.65},0)
     .to('.greet,.meta,.ink',{autoAlpha:0,y:-45,duration:.39},0)
     
     .to('.seal',{rotation:120,scale:.22,autoAlpha:0,duration:.54},0)
     .to('.intro',{yPercent:80,autoAlpha:0,duration:.5},0)
-    .to('.sunrise',{clipPath:'circle(145% at 75% 82%)',duration:.8},.06)
-    .to('.portrait',{left:()=>innerWidth>760?'75%':'50%',scale:()=>innerWidth>760?1.08:innerHeight<720?.51:.68,bottom:0,duration:.97},0)
+    .fromTo('.sunrise',{xPercent:-50,yPercent:-50,scale:0},{xPercent:-50,yPercent:-50,scale:2.3,duration:.8},.06)
+    .to('.portrait',{x:()=>innerWidth>760?document.documentElement.clientWidth*.25:0,y:()=>parseFloat(getComputedStyle(document.querySelector('.portrait')!).bottom)||0,scale:()=>innerWidth>760?1.08:innerHeight<720?.51:.68,duration:.97},0)
     .fromTo('.bio',{autoAlpha:0,y:55},{autoAlpha:1,y:0,duration:.49,pointerEvents:'auto'},.46)
     .fromTo('.bio mark',{'--fill':'0%'},{'--fill':'100%',duration:.32},.78).to('.bio',{opacity:1,duration:.18})
 });
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from("header .logo path",{x:-12,opacity:0,stagger:.07,duration:.55})
-      const buttons = Array.from(
-        document.querySelectorAll<HTMLElement>(".magnet"),
-      );
-      const move = (e: PointerEvent) => {
-        if (e.pointerType !== "mouse") return;
-        const el = e.currentTarget as HTMLElement,
-          r = el.getBoundingClientRect();
-        gsap.to(el, {
-          x: (e.clientX - r.left - r.width / 2) * 0.09,
-          y: (e.clientY - r.top - r.height / 2) * 0.13,
-          overwrite: true,
-          duration: 0.22,
-        });
-      };
-      const clear = (e: PointerEvent) => {
-        gsap.to(e.currentTarget, { x: 0, y: 0, duration: 0.35 });
-      };
-      buttons.forEach((el) => {
-        el.addEventListener("pointermove", move);
-        el.addEventListener("pointerleave", clear);
-      });
-      return () =>
-        buttons.forEach((el) => {
-          el.removeEventListener("pointermove", move);
-          el.removeEventListener("pointerleave", clear);
-          gsap.set(el, { clearProps: "transform" });
-        });
     });
     return () => mm.revert();
   }, []);
@@ -527,6 +510,7 @@ export default function Page() {
     </MotionConfig>
   );
 }
+
 
 
 

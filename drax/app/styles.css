@@ -932,7 +932,7 @@ header:after{content:'';position:absolute;bottom:-1px;height:3px;background:var(
 @media(prefers-reduced-motion:reduce),(max-height:540px){
 .name{width:91%;position:relative;inset:auto}.hero{min-height:0}.intro{height:auto}.bio{top:auto}
 }
-.hero .sunrise{inset:0;width:100%;height:100%;border-radius:0;aspect-ratio:auto;translate:none;transform:none;clip-path:circle(0% at 75% 82%)}
+.hero .sunrise{inset:auto;left:75%;top:82%;width:100vmax;height:100vmax;translate:none;transform:scale(0);border-radius:50%}
 @media(prefers-reduced-motion:no-preference) and (min-height:541px){
 .portrait{translate:none}
 .portraitIn{position:relative;left:-54%}
@@ -1020,35 +1020,6 @@ body{background:var(--base);color:#191917}
 @media(prefers-reduced-motion:reduce){
   #projects .reelPhoto img {transition:none;transform:none}
 }
-/* A companion to the native pointer. */
-.cursorAccent {
-  position:fixed; inset:0 auto auto 0; z-index:110;
-  pointer-events:none; opacity:0; transition:opacity .12s;
-}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .cursorAccent[data-mode] {opacity:1}
-}
-.cursorAccent>div {transform-origin:6px 6px;transition:transform .14s ease-out}
-.cursorAccent.pressed>div {transform:scale(.78)}
-.cursorAccent i {
-  display:block; width:9px; height:9px; background:var(--a);
-  border-radius:2px; transform:rotate(45deg);
-  box-shadow:0 0 0 1px #f6f3ecaa;
-  transition:transform .2s cubic-bezier(.22,1,.36,1),opacity .12s;
-}
-.cursorAccent[data-mode=link] i {transform:translate(3px,2px) skew(-24deg) scale(1.7,.65)}
-.cursorAccent[data-mode=view] i {transform:scale(.1); opacity:0}
-.cursorAccent span {
-  position:absolute;top:0;left:0;display:flex;align-items:center;gap:5px;
-  padding:8px 13px;background:var(--a);color:var(--ink);font:700 14px/1.3 DM,sans-serif;
-  border-radius:22px;box-shadow:0 3px 14px #19191726;opacity:0;
-  transform-origin:top left;transform:scale(.45) translateY(5px);
-  transition:opacity .12s,transform .14s ease-in;
-}
-.cursorAccent[data-mode=view] span {
-  opacity:1;transform:none;transition:opacity .14s,transform .22s cubic-bezier(.22,1,.36,1);
-}
-@media (forced-colors:active) { .cursorAccent {display:none} }
 /* Text-first project index */
 .workList {margin-top:clamp(32px,4.4vw,80px);border-bottom:1px solid var(--rule)}
 .workEntry {
@@ -1097,9 +1068,9 @@ body{background:var(--base);color:#191917}
  #projects .reel {height:auto}
  #projects .reelFrame {height:auto;position:static}
 }
-.pointerRibbon {position:fixed;inset:0;width:100%;height:100%;z-index:108;pointer-events:none;overflow:hidden}
-.cursorAccent[data-mode=idle] i {opacity:0}
-@media (forced-colors:active),(prefers-reduced-motion:reduce) { .pointerRibbon {display:none} }
+
+
+
 
 /* Frosted navigation and sliding selection */
 header {
@@ -1172,9 +1143,9 @@ header .resume {box-shadow:inset 0 1px 1px #fff4,0 3px 8px #31160020}
 #contact .mail button {border-radius:50%;background:#ffffff40}
 #contact .mail button:hover {background:#ffffff9c}
 @supports (backdrop-filter:blur(1px)){
-  header {background:linear-gradient(115deg,#fffdf5d9,#f6f3ecc9);backdrop-filter:blur(22px) saturate(155%)}
+  header {background:linear-gradient(115deg,#fffdf5d9,#f6f3ecc9);backdrop-filter:blur(9px) saturate(135%)}
   #projects dialog {background:linear-gradient(135deg,#513729de,#191917eb 72%);backdrop-filter:blur(24px) saturate(145%)}
-  .workEntry,.reelContent,.filters,#contact .mail {backdrop-filter:blur(12px) saturate(130%)}
+
 }
 @media(max-width:1060px) {
   header nav.open {top:calc(100% + 8px);padding:14px 26px;border-radius:24px;background:#f6f3ecfa;border:1px solid white;max-height:75svh;overflow:auto}
@@ -1206,3 +1177,57 @@ header .resume {box-shadow:inset 0 1px 1px #fff4,0 3px 8px #31160020}
   #projects dialog,.workEntry,.reelContent {background:#242422}
   .reflection {display:none}
 }
+/* Short compositor-only pointer streak. */
+.pointerLight {pointer-events:none}
+.pointerLight i,.pointerLight>span {position:fixed;top:0;left:0;z-index:108;pointer-events:none}
+.pointerLight i {height:4px;width:100px;background:linear-gradient(90deg,#ff541d,#ff7738a6,transparent);border-radius:50%;transform-origin:left center;transform:scaleX(0)}
+.pointerLight b,.pointerLight em {display:none;align-items:center;gap:6px;background:var(--a);color:#191917;border-radius:24px;padding:7px 13px;font:700 14px DM,sans-serif}
+.pointerLight[data-mode=view] b,.pointerLight[data-mode=resume] em {display:flex}
+#resumeSheet {width:min(620px,94vw);max-height:94dvh;overflow:hidden;background:var(--base);color:var(--ink);color-scheme:light;border:0;border-radius:25px;text-align:left}
+#resumeSheet::backdrop {background:#12100ec9;backdrop-filter:none}
+.cvCard {height:min(735px,91dvh);display:grid;grid-template-rows:auto auto 1fr auto;--pad:clamp(18px,4vw,34px);font-size:15px;line-height:1.5}
+.cvIntro {padding:24px var(--pad);background:#191917;color:var(--base);position:relative}
+.cvBrand {color:#ff935e;font:650 12px DM,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.cvExit {position:absolute;top:12px;right:12px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff2}
+.cvIntro h2 {font:400 clamp(48px,8vw,78px)/1.16 Anton,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:16px 0 6px}
+.cvIntro h2 span {color:var(--a)}
+.cvIntro p {color:var(--base);font-size:clamp(14px,2vw,18px)}
+.cvSwitch,.cvActions {display:flex;align-items:center;gap:12px;padding:0 var(--pad)}
+.cvSwitch {border-bottom:1px solid #19191726;gap:22px}
+.cvSwitch button {min-height:48px;border-bottom:3px solid transparent;font-weight:650}
+.cvSwitch button[aria-pressed=true]{border-color:var(--a);color:#aa3108}
+.cvRead {padding:18px var(--pad);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+.cvRead section+section {margin-top:15px}
+.cvRead h3 {margin:20px 0 9px;color:#a42d06;font:700 13px DM,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.cvRead p {font:500 15px/1.5 DM,sans-serif;color:#514c46}
+.cvRead small {color:#a42d06}
+.cvActions {padding-block:12px;justify-content:space-between;border-top:1px solid #19191726;font-weight:650;font-size:14px}
+.cvActions a:last-child {background:var(--a);padding:12px 16px;display:flex;align-items:center;gap:7px;border-radius:24px}
+@media(max-width:800px),(pointer:coarse){
+  header {backdrop-filter:none;background:#f6f3ecf5}
+  #projects dialog,#projects dialog::backdrop {backdrop-filter:none}
+  #projects dialog {background:#24221f}
+  .reflection,.pointerLight {display:none}
+  .workEntry,.reelContent {box-shadow:inset 0 1px #ffffff21}
+  #resumeSheet {margin:auto auto 0;width:100%;border-radius:22px 22px 0 0}
+  .cvActions {padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media(max-height:650px){
+  .cvIntro {padding-block:14px}
+  .cvIntro h2 {font-size:34px;margin:8px 0 4px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .cvRead {animation:phoneRise .24s ease-out}
+  .resume,.action,.workEntry,.cvActions a,.event button,.filters button {transition:scale .16s ease-out,background-color .2s,color .2s}
+  :is(.resume,.action,.workEntry,.cvActions a,.event button,.filters button):active {scale:.976}
+  @keyframes phoneRise {from {opacity:.36;transform:translateY(14px)}}
+}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){
+  .phoneEnter {animation:phoneRise .42s cubic-bezier(.22,1,.36,1)}
+  #resumeSheet[open] {animation:sheetUp .34s cubic-bezier(.22,1,.36,1)}
+  @keyframes sheetUp {from {transform:translateY(50%);opacity:.2}}
+  nav.open a {animation:phoneRise .24s ease-out both}
+  nav.open a:nth-child(n+3) {animation-delay:.04s}
+  nav.open a:nth-child(n+5) {animation-delay:.08s}
+}
+
