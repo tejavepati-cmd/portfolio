@@ -1100,3 +1100,109 @@ body{background:var(--base);color:#191917}
 .pointerRibbon {position:fixed;inset:0;width:100%;height:100%;z-index:108;pointer-events:none;overflow:hidden}
 .cursorAccent[data-mode=idle] i {opacity:0}
 @media (forced-colors:active),(prefers-reduced-motion:reduce) { .pointerRibbon {display:none} }
+
+/* Frosted navigation and sliding selection */
+header {
+  inset: 10px 3% auto; max-width:1710px; margin:auto;
+  background:#f6f3eced; border:1px solid #fff9;
+  box-shadow:inset 0 1px 0 #fffc, inset 0 -1px 1px #60330013,
+    0 4px 12px #431d0509,0 14px 40px #331b0b0d;
+  border-radius:36px;
+}
+header>.wrap {height:calc(var(--head) - 16px);width:96%}
+header:after {bottom:-1px;left:3%;right:3%;height:2px;border-radius:10px}
+header nav a, .filters button {position:relative;isolation:isolate}
+header nav a[aria-current]:after {display:none}
+header nav a {color:#373430}
+.lens {
+  position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  pointer-events:none;box-shadow:0 2px 6px #30160020,inset 0 1px 1px #fff7;
+}
+header nav a .lens {inset:5px -13px;border-radius:30px;background:#ffffffae;border:1px solid #fffc}
+header nav a[aria-current] {color:#a42d06}
+header .resume {box-shadow:inset 0 1px 1px #fff4,0 3px 8px #31160020}
+#projects .filters,#skills .filters {border:1px solid #ffffff47;box-shadow:0 5px 20px #18080010,inset 0 1px 0 #fff3}
+#projects .filters {background:#ffffff12}
+#skills .filters {background:#ffffff68;border-color:#fffc;box-shadow:0 4px 20px #66320c14,inset 0 1px 0 white}
+#projects .filters button[aria-pressed=true], #skills .filters button[aria-pressed=true] {background:transparent}
+#projects .filters .lens {background:linear-gradient(175deg,#ff814e,var(--a) 68%)}
+#skills .filters .lens {background:linear-gradient(#3a3834,#191917)}
+/* Light behind the project glass */
+#projects {
+  background:radial-gradient(ellipse 48% 40% at 4% 42%,#ff541d40,transparent),
+    radial-gradient(ellipse 43% 44% at 101% 84%,#e86c3130,transparent),#191917;
+}
+.workList {display:grid;gap:16px;border:0}
+.workEntry,.reelContent {
+  border-radius:26px;border:1px solid #fff3;
+  background:linear-gradient(118deg,#ffffff14,#ffffff06 54%,#ffffff0b);
+  box-shadow:inset 0 1px 0 #ffffff26,inset 0 -1px 1px #0001,0 10px 28px #0002;
+  padding:clamp(30px,3.2vw,58px) 3.4%;
+}
+.workEntry {overflow:hidden;isolation:isolate;transition:border-color .32s,box-shadow .32s}
+.workEntry:after {left:3%;width:94%;top:0;background:linear-gradient(90deg,transparent,#ff9469,#fff8,transparent)}
+.workEntry:is(:hover,:focus-visible) {border-color:#ffbb996b;box-shadow:inset 0 1px 0 #fff3,0 14px 36px #07020036}
+.reflection {
+  position:absolute;top:0;left:0;width:540px;height:380px;translate:-50% -50%;z-index:-1;
+  background:radial-gradient(ellipse,#ff85462b,transparent 69%);
+  pointer-events:none;opacity:0;transition:opacity .38s;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .workEntry:hover .reflection {opacity:1}
+}
+#projects dialog {
+  background:linear-gradient(135deg,#43342b,#1e1e1d 70%);
+  border:1px solid #fff4;box-shadow:inset 0 1px 0 #fff4,0 35px 100px #0008;
+  border-radius:28px;
+}
+#projects dialog::backdrop {background:#0b080579;backdrop-filter:blur(6px)}
+#projects .study h3 {color:#ff9469}
+#projects .study p {color:#f6f3ec}
+.technologies li {
+  background:linear-gradient(160deg,#ffffffc9,#fff5);border-color:#fffe;
+  box-shadow:0 3px 10px #52270a0c,inset 0 -1px 1px #713d191c;
+  transition:color .22s,translate .22s,box-shadow .22s
+}
+.technologies li:hover {translate:0 -3px;color:#a42d06;box-shadow:0 6px 16px #f0511822}
+#explore .topics li {background:linear-gradient(140deg,#fff2,#ffffff07);box-shadow:inset 0 1px 0 #fff2}
+#contact .mail {
+  background:linear-gradient(145deg,#fff6,#ffffff38);border:1px solid #fffa;
+  border-radius:40px;padding:6px 9px 6px 24px;box-shadow:0 10px 32px #6f18021c,inset 0 1px 1px #fffa;
+}
+#contact .mail button {border-radius:50%;background:#ffffff40}
+#contact .mail button:hover {background:#ffffff9c}
+@supports (backdrop-filter:blur(1px)){
+  header {background:linear-gradient(115deg,#fffdf5d9,#f6f3ecc9);backdrop-filter:blur(22px) saturate(155%)}
+  #projects dialog {background:linear-gradient(135deg,#513729de,#191917eb 72%);backdrop-filter:blur(24px) saturate(145%)}
+  .workEntry,.reelContent,.filters,#contact .mail {backdrop-filter:blur(12px) saturate(130%)}
+}
+@media(max-width:1060px) {
+  header nav.open {top:calc(100% + 8px);padding:14px 26px;border-radius:24px;background:#f6f3ecfa;border:1px solid white;max-height:75svh;overflow:auto}
+  header>.wrap {width:94%}
+}
+@media(max-width:800px) {
+  header {inset:7px 3% auto}
+  header>.wrap {height:calc(var(--head) - 12px)}
+  .workEntry,.reelContent {padding:23px 18px;border-radius:19px}
+  .workEntry {grid-template-columns:22px 1fr 24px;gap:14px 7px}
+  .workDesc {grid-column:1/-1}
+  .workName strong {font-size:clamp(21px,6vw,34px)}
+  #projects .reelContent {padding:18px}
+  #contact .mail {padding:4px 6px 4px 14px;gap:3px;font-size:clamp(16px,4.9vw,22px)}
+}
+@media(max-width:370px) {
+  header .resume {padding:8px 10px;gap:5px;font-size:12px}
+  header .menu {margin-left:4px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  header nav.open {animation:glassIn .27s ease-out}
+  #projects dialog[open] {animation:glassIn .4s cubic-bezier(.22,1,.36,1)}
+  #projects dialog[open] .study {animation:glassIn .48s cubic-bezier(.22,1,.36,1)}
+  @keyframes glassIn {from {opacity:0;transform:translateY(12px) scale(.98)}}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+  header,#projects dialog,.workEntry,.reelContent,.filters,#contact .mail {backdrop-filter:none}
+  header,#contact .mail {background:#f6f3ec}
+  #projects dialog,.workEntry,.reelContent {background:#242422}
+  .reflection {display:none}
+}

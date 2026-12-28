@@ -5,6 +5,7 @@ import {
   useRef,
 
 } from "react";
+import { useGlass } from "./useGlass";
 import CursorAccent from "./CursorAccent"; import { useSectionMotion } from "./useSectionMotion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -96,7 +97,7 @@ function Socials() {
   );
 }
 function Header() {
-  const [current, set] = useState("Home"),
+  const [current, set] = useState("home"),
     [open, toggle] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -104,7 +105,7 @@ function Header() {
       document.getElementById(n.toLowerCase())!,
     );
     function watch() {
-      let id = "Home";
+      let id = "home";
       sections.forEach((el) => {
         if (el.getBoundingClientRect().top < innerHeight * 0.36) id = el.id;
       });
@@ -160,6 +161,7 @@ function Header() {
                 current === n.toLowerCase() ? "location" : undefined
               }
             >
+              {current === n.toLowerCase() && <motion.span aria-hidden="true" className="lens" layoutId="navLens" transition={{duration:.36,ease:[.22,1,.36,1]}}/>}
               {n==="Journey"?"Experience":n}
             </a>
           ))}
@@ -217,6 +219,7 @@ function Skills() {
                 onClick={() => filter(i)}
                 aria-pressed={mode === i}
               >
+                {mode === i && <motion.span aria-hidden="true" className="lens" layoutId="skillLens" transition={{duration:.34,ease:[.22,1,.36,1]}}/>}
                 {s}
               </button>
             ))}
@@ -255,6 +258,7 @@ function Projects() {
     modal.current?.scrollTo(0, 0);
   };
   useSectionMotion("projects", story);
+  useGlass(story);
   return (
     <section className="section" id="projects" ref={section}>
       <div className="wrap">
@@ -271,6 +275,7 @@ function Projects() {
                   section.current?.scrollIntoView();
                 }}
               >
+                {story === (i === 1) && <motion.span aria-hidden="true" className="lens" layoutId="projectLens" transition={{duration:.34,ease:[.22,1,.36,1]}}/>}
                 {label}
               </button>
             ))}
@@ -283,7 +288,7 @@ function Projects() {
             {all.map((q,i) => (
               <button className="workEntry" key={q.name} aria-haspopup="dialog"
                 aria-label={"Read case study for " + q.name} onClick={() => openCase(i)}>
-                <span className="indexNo">0{i+1}</span>
+                <span className="reflection" aria-hidden="true" /><span className="indexNo">0{i+1}</span>
                 <span className="workName"><strong>{q.name}</strong><small>{q.status}</small></span>
                 <span className="workDesc">{q.summary}
                   <span className="workStack">{q.tech.join("  ·  ")}</span>

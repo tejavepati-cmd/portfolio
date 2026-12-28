@@ -23,10 +23,18 @@ export function useSectionMotion(id: Section, view?: boolean | number) {
         }
       });
 
+      // Keep the trigger on the section while its title moves.
+      if (id === "projects" || id === "skills") {
+        const top = root.querySelector(".sectionTop")!;
+        enter(top, 65)
+          .from(top.querySelector("h2"), {y:28, opacity:.32, clipPath:"inset(0% 0% 58% 0%)"})
+          .from(top.querySelector(".filters"), {scale:.91, y:22, opacity:.35},.12);
+      }
       if (id === "projects") {
         root.querySelectorAll(".workEntry").forEach(row => {
           enter(row, compact ? 62 : 55)
-            .from(row.querySelector(".indexNo"), {y: 16, opacity: .2, duration: .48})
+            .from(row, {scale:compact ? .96 : .935, transformOrigin:"50% 50%",duration:1.12},0)
+            .from(row.querySelector(".indexNo"), {y: 16, opacity: .2, duration: .48},0)
             .from(row.querySelector(".workName"), {x: -28, opacity: .2, duration: .72}, .06)
             .from(row.querySelector(".workDesc"), {y: 26, opacity: .2}, .14)
             .from(row.querySelector(".workArrow"), {rotation: 45, scale: .5}, .18);
